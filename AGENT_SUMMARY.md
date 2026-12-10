@@ -1,3 +1,12 @@
+## Ordered account admission policy — source only
+
+`csar/config/v1.AccountScopeAnyOf` carries explicit policy_version1 and an ordered
+scope list for account admission. CSAR owns bounded validation, exact issuer echo
+checks and coordinator/router preservation capability; message/unknown-field
+retention alone is not semantic compatibility. It creates no permission or
+resource authority, has no application scope/profile/URL defaults, and does not
+alter earlier wire fields. Compatible receivers must precede policy activation.
+
 # csar-proto Agent Summary
 
 ## W1 audit identity wire (source only)

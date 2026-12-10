@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package csar.config.v1;
+
+option go_package = "github.com/ledatu/csar-proto/csar/config/v1;configv1";
+
+// AccountScopeAnyOf is ordered account admission, never resource authorization.
+// Presence requires compatible coordinator and router receivers. Dropping this
+// message or preserving unknown fields does not establish semantic support.
+message AccountScopeAnyOf {
+  // Required: 1. Receivers must reject unsupported or missing versions.
+  uint32 policy_version = 1;
+  // One to eight unique valid scopes, tried in order at the same issuer. Only
+  // explicit inactive permits the next attempt; active echoes one exact scope.
+  repeated string scopes = 2;
+}
